@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التراث اليمني</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/just-validate@4.3.0/dist/just-validate.production.min.js"></script>
+
+    
+    <link rel="stylesheet" type="text/css" href="https://wowslider.com/sliders/demo/style.css" />
+    <script type="text/javascript" src="https://wowslider.com/sliders/demo/jquery.js"></script>
+
+</head>
+
+
+<body>
+
+    <header>
+        <h1 id="d">التراث اليمني</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="about.html">عن اليمن</a></li>
+                <li><a href="gallery.html">معرض الصور</a></li>
+                <li><a href="contact_us.html">تواصل معنا</a></li>
+                <li><a href="arts.html">الفنون الشعبية</a></li>
+                <li><a href="#" onclick="openModal('login')">تسجيل الدخول</a></li>
+
+
+            </ul>
+        </nav>
+    </header>
+    <main>
+
+        <section class="hero">
+
+
+            <h2>مرحباً بكم في موقع التراث اليمني</h2>
+            <p>اكتشف جمال وعراقة اليمن عبر تاريخه العريق وعاداته الأصيلة.</p>
+
+            <script type="text/javascript" src="https://wowslider.com/sliders/demo/wowslider.js"></script>
+            <script type="text/javascript" src="https://wowslider.com/sliders/demo/script.js"></script>
+
+        </section>
+
+        <div class="carousel">
+            <div class="slides">
+                <div class="slide">
+                    <img src="img/مدينة-صنعاء.jpg" alt="صورة 1">
+                </div>
+                <div class="slide">
+                    <img src="img/17-09-24-624045279.jpg" alt="صورة 2">
+                </div>
+                <div class="slide">
+                    <img src="img/2356021.jpg" alt="صورة 3">
+                </div>
+                <div class="slide">
+                    <img src="img/ali.jpg" alt="صورة 4">
+                </div>
+                <div class="slide">
+                    <img src="img/504960319_9727221380733634_2618735602505468797_n.jpg" alt="صورة 4">
+                </div>
+                <div class="slide">
+                    <img src="img/IMG_E3244.jpg" alt="صورة 4">
+                </div>
+                <div class="slide">
+                    <img src="img/news_2517-890-520-20230125141726.jpg" alt="صورة 4">
+                </div>
+            </div>
+
+
+            <button class="prev">&#10094;</button>
+            <button class="next">&#10095;</button>
+
+
+            <div class="dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+
+
+        <div class="text">
+
+            <section class="content">
+                <h3>الفنون الشعبية</h3>
+                <p>الفنون الشعبية مثل رقصة البرع والزوامل جزء لا يتجزأ من الحياة اليمنية. فهي تعكس الشجاعة والوحدة
+                    وتُعتبر رمزًا للهوية الوطنية الممتدة عبر الأجيال.</p>
+            </section>
+
+            <section class="content">
+                <h3> العمارة اليمنية</h3>
+                <p>
+                    تتميز العمارة اليمنية بتصاميم فريدة تجمع بين الحجر والطين المزخرف بالقمريات البيضاء. منازل صنعاء
+                    القديمة مثال على الإبداع الهندسي الذي يعكس تاريخًا عريقًا وهوية حضارية مميزة.
+                </p>
+            </section>
+
+
+        </div>
+        <section class="content">
+            <h3>لمحة سريعة</h3>
+            <p>من العمارة القديمة في صنعاء، إلى القهوة اليمنية الشهيرة، إلى الفنون الشعبية واللباس التقليدي...
+                التراث
+                اليمني يمثل هوية وحضارة عبر العصور.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p class="p">© 2025 - موقع التراث اليمني</p>
+        <div class="social">
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        const slides = document.querySelector('.slides');
+        const slideItems = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        let currentIndex = 0;
+        const totalSlides = slideItems.length;
+
+        function showSlide(index) {
+            slides.style.transform = `translateX(-${index * 100}%)`;
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[index].classList.add('active');
+        }
+
+
+        document.querySelector('.prev').addEventListener('click', () => {
+            currentIndex = (currentIndex === 0) ? totalSlides - 1 : currentIndex - 1;
+            showSlide(currentIndex);
+        });
+
+        document.querySelector('.next').addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            showSlide(currentIndex);
+        });
+
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentIndex = index;
+                showSlide(currentIndex);
+            });
+        });
+
+
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            showSlide(currentIndex);
+        }, 2000);
+
+
+        showSlide(currentIndex);
+
+
+    </script>
+
+
+
+    <div id="overlay" class="modal1">
+        <div class="modal">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+
+
+            <div class="form-box" id="login-box">
+                <h2>تسجيل الدخول</h2>
+                <form id="login-form">
+                    <input type="email" id="login-email" placeholder="البريد الإلكتروني" required>
+                    <input type="password" id="login-password" placeholder="كلمة المرور" required>
+                    <button type="submit">تسجيل الدخول</button>
+                    <p>ليس لديك حساب؟ <span class="toggle-btn" onclick="toggleForm()">إنشاء حساب</span></p>
+                </form>
+            </div>
+
+            <div class="form-box hidden" id="signup-box">
+                <h2>إنشاء حساب</h2>
+                <form id="signup-form">
+                    <input type="text" id="signup-name" placeholder="الاسم الكامل" required>
+                    <input type="email" id="signup-email" placeholder="البريد الإلكتروني" required>
+                    <input type="password" id="signup-password" placeholder="كلمة المرور" required>
+                    <input type="password" id="signup-confirm-password" placeholder="تأكيد كلمة المرور" required>
+                    <button type="submit">إنشاء الحساب</button>
+                    <p>لديك حساب؟ <span class="toggle-btn" onclick="toggleForm()">تسجيل الدخول</span></p>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+
+
+    <script>
+        let overlay = document.getElementById("overlay");
+        let loginBox = document.getElementById("login-box");
+        let signupBox = document.getElementById("signup-box");
+
+        function openModal(type) {
+            overlay.style.display = "flex";
+            if (type === "login") {
+                loginBox.classList.remove("hidden");
+                signupBox.classList.add("hidden");
+            } else {
+                loginBox.classList.add("hidden");
+                signupBox.classList.remove("hidden");
+            }
+        }
+
+        function closeModal() {
+            overlay.style.display = "none";
+        }
+
+        function toggleForm() {
+            loginBox.classList.toggle("hidden");
+            signupBox.classList.toggle("hidden");
+        }
+
+
+        window.onclick = function (e) {
+            if (e.target == overlay) {
+                closeModal();
+            }
+        }
+    </script>
+
+
+
+</body>
+
+</html>
